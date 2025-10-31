@@ -1,4 +1,4 @@
-// frontend/src/components/InsightsPanel.jsx
+
 import React, { useEffect, useState } from 'react';
 import { API_BASE } from '../config';
 
@@ -22,19 +22,19 @@ export default function InsightsPanel({ refreshFlag }) {
 
   useEffect(() => {
     fetchInsights();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [refreshFlag]);
 
   if (loading) return <div className="card"><h3>Smart Insights</h3><p>Loading...</p></div>;
   if (!insight) return <div className="card"><h3>Smart Insights</h3><p>Failed to load insights.</p></div>;
 
-  // Enhance the rule-based summary on frontend (safe augmentation)
+  
   const { data, summary } = insight;
   const byPriority = data.priorityDistribution || {};
   const totalOpen = data.totalOpen ?? 0;
   const dueSoon = data.dueSoon ?? 0;
 
-  // Extra interpretation
+  
   const highCount = byPriority.High || 0;
   const totalTasks = Object.values(byPriority).reduce((a, b) => a + b, 0) || 0;
   let urgencyAdvice = '';

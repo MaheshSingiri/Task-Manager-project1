@@ -3,7 +3,6 @@ const path = require('path');
 const dbPath = path.join(__dirname, '..', '..', 'task_tracker.db');
 const db = new Database(dbPath);
 
-// Initialize schema
 const init = `
 CREATE TABLE IF NOT EXISTS tasks (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

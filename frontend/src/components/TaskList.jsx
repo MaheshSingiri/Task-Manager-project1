@@ -1,4 +1,4 @@
-// frontend/src/components/TaskList.jsx
+
 import React, { useEffect, useState } from 'react';
 import { API_BASE } from '../config';
 
@@ -6,12 +6,10 @@ export default function TaskList({ onUpdated }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters & sort state
   const [filterStatus, setFilterStatus] = useState('');
   const [filterPriority, setFilterPriority] = useState('');
-  const [sortBy, setSortBy] = useState('created_at'); // 'created_at' or 'due_date'
+  const [sortBy, setSortBy] = useState('created_at'); 
 
-  // Local UI state for edit controls
   const [editingId, setEditingId] = useState(null);
   const [editPriority, setEditPriority] = useState('');
   const [editStatus, setEditStatus] = useState('');
@@ -37,14 +35,10 @@ export default function TaskList({ onUpdated }) {
 
   useEffect(() => {
     fetchTasks();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterStatus, filterPriority, sortBy]);
 
-  // Called by parent (App) to refresh
   useEffect(() => {
-    // if parent triggers onUpdated (re-renders parent), re-fetch
     fetchTasks();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onUpdated]);
 
   async function applyPatch(id, body) {
@@ -91,7 +85,6 @@ export default function TaskList({ onUpdated }) {
     <div className="card">
       <h2>Tasks</h2>
 
-      {/* Filters & sorting */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 12, alignItems: 'center' }}>
         <label>
           Status:
@@ -184,7 +177,6 @@ export default function TaskList({ onUpdated }) {
                       </button>
                       <button onClick={() => startEditing(t)} style={{ marginRight: 8 }}>Edit</button>
                       <button onClick={() => {
-                        // quick set to "In Progress"
                         applyPatch(t.id, { status: 'In Progress' });
                       }}>Start</button>
                     </>

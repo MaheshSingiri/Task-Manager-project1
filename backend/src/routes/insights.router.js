@@ -15,7 +15,6 @@ router.get('/', (req, res) => {
     const priorityDistribution = {};
     byPriority.forEach(r => priorityDistribution[r.priority] = r.cnt);
 
-    // Rule-based summary
     let dominantPriority = null;
     let max = 0, total = 0;
     byPriority.forEach(r => { total += r.cnt; if (r.cnt > max) { max = r.cnt; dominantPriority = r.priority; } });
